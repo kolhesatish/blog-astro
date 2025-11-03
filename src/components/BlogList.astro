@@ -1,0 +1,131 @@
+---
+import { getCollection } from 'astro:content';
+
+// Get all blog posts from the content collection
+const allBlogPosts = await getCollection('blog');
+
+// Sort by date (newest first) and format for display
+const blogPosts = allBlogPosts
+  .sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime())
+  .map(post => ({
+    title: post.data.title,
+    excerpt: post.data.excerpt,
+    date: new Date(post.data.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }),
+    author: post.data.author,
+    slug: post.id
+  }));
+---
+
+<section class="blog-list">
+	<h2>Latest Blog Posts</h2>
+	<div class="posts-grid">
+		{blogPosts.map(post => (
+			<article class="post-card">
+				<header>
+					<h3><a href={`/blog/${post.slug}`}>{post.title}</a></h3>
+					<p class="meta">By {post.author} • {post.date}</p>
+				</header>
+				<p class="excerpt">{post.excerpt}</p>
+				<a href={`/blog/${post.slug}`} class="read-more">Read more →</a>
+			</article>
+		))}
+	</div>
+</section>
+
+<style>
+	.blog-list {
+		max-width: 1200px;
+		margin: 0 auto;
+		padding: 2rem;
+		font-family: 'Atkinson Hyperlegible', sans-serif;
+	}
+	
+	.blog-list h2 {
+		text-align: center;
+		color: #2c3e50;
+		margin-bottom: 3rem;
+		font-size: 2.5rem;
+		font-family: 'Atkinson Hyperlegible', sans-serif;
+		font-weight: 700;
+	}
+	
+	.posts-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+		gap: 2rem;
+	}
+	
+	.post-card {
+		border: 1px solid #e1e8ed;
+		border-radius: 8px;
+		padding: 1.5rem;
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+		background: white;
+		font-family: 'Atkinson Hyperlegible', sans-serif;
+	}
+	
+	.post-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+	}
+	
+	.post-card h3 {
+		margin: 0 0 0.5rem 0;
+		font-size: 1.4rem;
+		font-family: 'Atkinson Hyperlegible', sans-serif;
+		font-weight: 700;
+	}
+	
+	.post-card h3 a {
+		color: #2c3e50;
+		text-decoration: none;
+	}
+	
+	.post-card h3 a:hover {
+		color: #3498db;
+	}
+	
+	.meta {
+		color: rgb(75, 85, 99);
+		font-size: 15px;
+		line-height: 26px;
+		margin: 0 0 1rem 0;
+		font-family: 'Atkinson Hyperlegible', sans-serif;
+		font-weight: 400;
+	}
+	
+	.excerpt {
+		color: rgb(75, 85, 99);
+		font-size: 15px;
+		line-height: 26px;
+		margin-bottom: 1rem;
+		font-family: 'Atkinson Hyperlegible', sans-serif;
+		font-weight: 400;
+	}
+	
+	.read-more {
+		color: #3498db;
+		text-decoration: none;
+		font-weight: 700;
+		font-size: 15px;
+		font-family: 'Atkinson Hyperlegible', sans-serif;
+	}
+	
+	.read-more:hover {
+		text-decoration: underline;
+	}
+	
+	@media (max-width: 768px) {
+		.posts-grid {
+			grid-template-columns: 1fr;
+		}
+		
+		.blog-list {
+			padding: 1rem;
+		}
+		
+		.blog-list h2 {
+			font-size: 2rem;
+		}
+	}
+</style>

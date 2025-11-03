@@ -1,11 +1,55 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import BlogList from '../components/BlogList.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
 <Layout>
-	<Welcome />
+	<main>
+		<header class="site-header">
+			<h1>Fumbling Fusion Blog</h1>
+			<p>Exploring the latest in web development and technology</p>
+		</header>
+		<BlogList />
+	</main>
 </Layout>
+
+<style>
+	.site-header {
+		text-align: center;
+		padding: 3rem 2rem 1rem;
+		background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+		color: white;
+		margin-bottom: 2rem;
+		font-family: 'Atkinson Hyperlegible', sans-serif;
+	}
+	
+	.site-header h1 {
+		font-size: 3rem;
+		margin: 0 0 1rem 0;
+		font-weight: 700;
+		font-family: 'Atkinson Hyperlegible', sans-serif;
+	}
+	
+	.site-header p {
+		font-size: 1.2rem;
+		margin: 0;
+		opacity: 0.9;
+		font-family: 'Atkinson Hyperlegible', sans-serif;
+		font-weight: 400;
+		line-height: 26px;
+	}
+	
+	@media (max-width: 768px) {
+		.site-header h1 {
+			font-size: 2rem;
+		}
+		
+		.site-header p {
+			font-size: 1rem;
+		}
+		
+		.site-header {
+			padding: 2rem 1rem 1rem;
+		}
+	}
+</style>
